@@ -279,6 +279,8 @@ fieldset{grid-template-columns:minmax(0,1fr)}
 .pk .dz.a{left:-56px;width:140px}.pk .dz.b{right:-46px;width:104px}
 .tiles span{font-size:14px}
 }
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}
+.still nav{position:relative}.still #petals{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -524,7 +526,10 @@ fieldset{grid-template-columns:minmax(0,1fr)}
 <script>
 {
   const $ = id => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ?figma: a still, fully opened layout for importing into Figma */
+  const still = new URLSearchParams(location.search).has('figma');
+  if (still) document.documentElement.classList.add('still');
+  const calm = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const f = n => n.toFixed(1);
 
   /* wavy wax seal edge */
@@ -601,6 +606,13 @@ fieldset{grid-template-columns:minmax(0,1fr)}
     setTimeout(() => burst(70), 500);
     setTimeout(() => stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }), 1300);
   });
+  if (still) {
+    stage.classList.add('open');
+    seal.setAttribute('aria-expanded', 'true');
+    $('hintText').textContent = 'Scroll down for all the details';
+    $('hint').insertAdjacentHTML('beforeend', '<i class="ico i-hearts"></i>');
+  }
+
   /* tap the hero for a few petals */
   document.querySelector('.hero').addEventListener('click', e => {
     if (!e.target.closest('button,a')) burst(14, e.clientX, e.clientY);
