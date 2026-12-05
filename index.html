@@ -68,12 +68,13 @@ nav .mono{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--goldtx)
 .hero .date{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(19px,2.4vw,24px);letter-spacing:.04em;margin:0}
 .hero .date .ico{width:22px;color:var(--gold)}
 
-.stage{position:relative;display:grid;place-items:center;margin:clamp(20px,3vw,36px) auto 0;perspective:1400px}
+.stage{position:relative;display:grid;place-items:start center;margin:clamp(20px,3vw,36px) auto 0;perspective:1400px}
 .stage>*{grid-area:1/1}
-.env{position:relative;width:min(86vw,440px);aspect-ratio:1.5;transition:transform .9s .75s ease,opacity .7s .95s}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.5}
+@keyframes envOut{0%{transform:none;opacity:1}24%{transform:translateY(150px);opacity:1}80%{transform:translateY(150px);opacity:1}100%{transform:translateY(190px) scale(.94);opacity:0}}
 .env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#97aecd,#86a0c2);box-shadow:0 30px 50px -22px rgba(40,60,90,.55)}
-.env-peek{position:absolute;left:7%;right:7%;top:7%;height:62%;background:var(--ivory);border-radius:3px;box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--champ);transition:transform .6s .45s ease}
-.env-front{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;overflow:hidden}
+.env-peek{position:absolute;z-index:2;left:7%;right:7%;top:7%;height:62%;background:var(--ivory);border-radius:3px;box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--champ);transition:transform .75s 1.05s cubic-bezier(.3,.7,.3,1)}
+.env-front{position:absolute;z-index:2;inset:0;width:100%;height:100%;border-radius:6px;overflow:hidden}
 .flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.5,.1,.3,1),z-index 0s .4s;z-index:3}
 .flap>div{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .f-out{background:linear-gradient(170deg,#b7c9e0,#9ab1cf)}
@@ -87,10 +88,11 @@ nav .mono{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--goldtx)
 @keyframes bob{50%{transform:translateY(5px)}}
 .open .flap{transform:rotateX(180deg);z-index:1}
 .open .seal{opacity:0;transform:scale(.5);pointer-events:none;animation:none}
-.open .env-peek{transform:translateY(-30%)}
-.open .env{transform:translateY(60px) scale(.9);opacity:0;pointer-events:none}
+.open .env-peek{transform:translateY(-58%)}
+.open .env{transform:translateY(190px) scale(.94);opacity:0;pointer-events:none;animation:envOut 2.3s cubic-bezier(.4,0,.3,1) both}
+.open .flap{transition-delay:.45s,.85s}
 
-.card{position:absolute;top:0;width:min(92vw,460px);background:var(--ivory);padding:150px clamp(30px,6vw,56px) 84px;border-radius:4px;box-shadow:inset 0 0 0 10px var(--ivory),inset 0 0 0 11px var(--gold),inset 0 0 0 14px var(--ivory),inset 0 0 0 15px var(--champ),0 30px 60px -30px rgba(40,60,90,.5);opacity:0;visibility:hidden;transform:translateY(70px) scale(.95);transition:opacity .8s 1.15s,transform 1s 1.15s cubic-bezier(.2,.7,.2,1),visibility 0s 1.15s;--mx:50%;--my:30%}
+.card{position:absolute;top:0;width:min(92vw,460px);background:var(--ivory);padding:150px clamp(30px,6vw,56px) 84px;border-radius:4px;box-shadow:inset 0 0 0 10px var(--ivory),inset 0 0 0 11px var(--gold),inset 0 0 0 14px var(--ivory),inset 0 0 0 15px var(--champ),0 30px 60px -30px rgba(40,60,90,.5);opacity:0;visibility:hidden;transform:translateY(36px) scale(.96);transition:opacity .8s 1.95s,transform 1s 1.95s cubic-bezier(.2,.7,.2,1),visibility 0s 1.95s;scroll-margin-top:110px;--mx:50%;--my:30%}
 .card::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,240,205,.55),transparent 45%);mix-blend-mode:soft-light}
 .open .card{position:relative;margin-top:60px;opacity:1;visibility:visible;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .open .card.live{transition:transform .15s ease-out}
@@ -603,7 +605,7 @@ fieldset{grid-template-columns:minmax(0,1fr)}
     $('hintText').textContent = 'Scroll down for all the details';
     $('hint').insertAdjacentHTML('beforeend', '<i class="ico i-hearts"></i>');
     setTimeout(() => burst(70), 500);
-    setTimeout(() => stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }), 1300);
+    setTimeout(() => card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }), calm ? 50 : 2700);
   });
   /* tap the hero for a few petals */
   document.querySelector('.hero').addEventListener('click', e => {
