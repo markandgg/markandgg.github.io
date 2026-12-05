@@ -1,0 +1,8 @@
+.DS_Store
+# icons are embedded in index.html; these images are no longer used
+img/icons/
+img/daisy-2.webp
+img/foliage.webp
+img/frame-oval.webp
+img/lace-rings.webp
+img/rose-blue.webp
