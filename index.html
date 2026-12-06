@@ -327,6 +327,9 @@ footer .up{margin-top:22px}
 .gtip{margin:6px auto 0;max-width:44ch;font-style:italic;color:var(--slate);font-size:17px}
 .gtip b{font-style:normal;color:var(--deep)}
 @media(max-width:600px){.garr{display:none}.gcard{width:244px;padding:32px 20px 20px}.gtrack{gap:12px;padding-inline:calc(50% - 122px);-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.gcard:not(.on){opacity:.7}.gnote{font-size:18px}.gchips button{font-size:14px;padding:5px 13px;min-height:36px}}
+html.locked .hero~*:not(script){display:none!important}
+html.locked,html.locked body{overscroll-behavior:none}
+html.locked .hero{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px)}
 @media(prefers-reduced-motion:reduce){.gcard{transition:none}}
 
 @media(max-width:860px){
@@ -369,6 +372,16 @@ fieldset{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
+<script>
+/* Keep the page closed until the guest opens the envelope.
+   Skipped for links to a section (#rsvp, #gifts...), guests who already opened it this session, and reduced motion. */
+(function () {
+  var h = location.hash, seen = false;
+  try { seen = sessionStorage.getItem('mg-opened') === '1'; } catch (e) {}
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ((!h || h === '#top') && !seen && !calm) document.documentElement.classList.add('locked');
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -762,6 +775,8 @@ fieldset{grid-template-columns:minmax(0,1fr)}
   /* envelope */
   const stage = $('stage'), seal = $('seal'), card = $('card');
   seal.addEventListener('click', () => {
+    document.documentElement.classList.remove('locked');
+    try { sessionStorage.setItem('mg-opened', '1'); } catch (e) {}
     stage.classList.add('open');
     seal.setAttribute('aria-expanded', 'true');
     $('hintText').textContent = 'Scroll down for all the details';
@@ -869,7 +884,7 @@ fieldset{grid-template-columns:minmax(0,1fr)}
         for (const en of es) if (en.isIntersecting) { en.target.classList.remove('pre'); rvObs.unobserve(en.target); }
       }, { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.rv').forEach(el => {
-        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); rvObs.observe(el); }
+        if (el.getBoundingClientRect().top > innerHeight || (document.documentElement.classList.contains('locked') && !el.closest('.hero'))) { el.classList.add('pre'); rvObs.observe(el); }
       });
     }
   }
