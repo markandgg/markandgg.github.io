@@ -274,6 +274,36 @@ footer .up{margin-top:22px}
 .lens-txt p{margin:0;font-size:19px}
 .lens .acts{justify-content:flex-start}
 .gifts{background:var(--powder)}
+.gift{max-width:1040px;margin:0 auto;text-align:center}
+.gnote{margin:0 auto;max-width:46ch;font-size:20px;color:var(--deep)}
+.gchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0}
+.gchips button{font:600 15px "Cormorant Garamond",serif;letter-spacing:.06em;min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid var(--dusty);background:rgba(255,255,255,.55);color:var(--slate);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.gchips button:hover{background:#fff}
+.gchips button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+.gchips button:focus-visible,.garr:focus-visible,.gtrack:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gwrap{position:relative}
+.gtrack{position:relative;display:flex;gap:clamp(14px,3vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:34px calc(50% - 145px) 30px;scrollbar-width:none;border-radius:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.gtrack::-webkit-scrollbar{display:none}
+.gcard{position:relative;flex:none;width:290px;margin:0;scroll-snap-align:center;background:var(--ivory);border-radius:6px;padding:34px 24px 22px;box-shadow:inset 0 0 0 9px var(--ivory),inset 0 0 0 10px var(--champ),0 26px 40px -28px rgba(30,50,80,.6);transform:scale(.88);opacity:.5;transition:transform .5s cubic-bezier(.3,.7,.3,1),opacity .5s;cursor:pointer}
+.gcard.on{transform:none;opacity:1;cursor:default}
+.gseal{position:absolute;top:-20px;left:50%;width:42px;height:42px;margin-left:-21px;border-radius:50%;display:grid;place-items:center;color:#7d5f2c;background:radial-gradient(circle at 35% 30%,#f1dfae,#c9a764 55%,#9c7a3d);box-shadow:0 6px 10px -4px rgba(60,45,20,.45)}
+.gseal .ico{width:20px;opacity:.85}
+.gcard figcaption{display:block}
+.gcard .bk{display:block;font-family:"Pinyon Script",cursive;font-size:38px;line-height:1.15;color:var(--deep)}
+.gcard .via{display:block;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--goldtx);margin:2px 0 14px}
+.qimg{background:#fff;padding:8px;border-radius:4px;box-shadow:inset 0 0 0 1px #e7e0d2}
+.qimg img{display:block;width:100%;height:auto;aspect-ratio:1}
+.gcard .save{margin-top:16px;min-height:40px;padding:6px 22px;font-size:15px}
+.gcard:not(.on) .save{pointer-events:none}
+.garr{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid var(--champ);background:var(--ivory);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 22px -14px rgba(30,50,80,.6);transition:opacity .25s,transform .25s}
+.garr:hover{transform:scale(1.06)}
+.garr svg{width:20px;height:20px}
+.garr.prev{left:calc(50% - 245px)}.garr.next{right:calc(50% - 245px)}
+.garr:disabled{opacity:0;pointer-events:none}
+.gtip{margin:6px auto 0;max-width:44ch;font-style:italic;color:var(--slate);font-size:17px}
+.gtip b{font-style:normal;color:var(--deep)}
+@media(max-width:600px){.garr{display:none}.gcard{width:244px;padding:32px 20px 20px}.gtrack{gap:12px;padding-inline:calc(50% - 122px);-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.gcard:not(.on){opacity:.7}.gnote{font-size:18px}.gchips button{font-size:14px;padding:5px 13px;min-height:36px}}
+@media(prefers-reduced-motion:reduce){.gcard{transition:none}}
 
 @media(max-width:860px){
 
@@ -554,9 +584,46 @@ fieldset{grid-template-columns:minmax(0,1fr)}
     <h2 id="gh">Gifts</h2>
     <p>Your presence is the best gift you can give us!</p>
   </div>
-  <div class="rcard light rv">
-    <p>If you would like to bless us with something, we have prepared QR codes for monetary gifts.</p>
-    <div class="acts"><a class="btn" href="https://drive.google.com/drive/folders/14JsNWZdycB_FoSJ3ug-eRmlYdJ2mC3li?usp=sharing" target="_blank" rel="noopener">View monetary gift QR codes</a></div>
+  <div class="gift rv">
+    <p class="gnote">If you would like to bless us with something, choose whichever is easiest for you.</p>
+    <div class="gchips" aria-label="Choose a bank or wallet"><button type="button" aria-pressed="true">GCash</button><button type="button" aria-pressed="false">GoTyme</button><button type="button" aria-pressed="false">MariBank</button><button type="button" aria-pressed="false">Landbank</button><button type="button" aria-pressed="false">Metrobank</button></div>
+    <div class="gwrap" aria-roledescription="carousel" aria-label="Monetary gift QR codes">
+      <button type="button" class="garr prev" aria-label="Previous QR code" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="gtrack" tabindex="0">
+      <figure class="gcard on" role="group" aria-roledescription="slide" aria-label="1 of 5: GCash">
+        <span class="gseal" aria-hidden="true"><i class="ico i-hearts"></i></span>
+        <figcaption><span class="bk">GCash</span><span class="via">InstaPay QR</span></figcaption>
+        <div class="qimg"><img src="img/gifts/gcash.jpg" width="840" height="840" loading="lazy" alt="GCash InstaPay QR code for monetary gifts"></div>
+        <a class="btn ghost save" href="img/gifts/gcash.jpg" download="Mark-GG-GCash-QR.jpg">Save QR</a>
+      </figure>
+      <figure class="gcard" role="group" aria-roledescription="slide" aria-label="2 of 5: GoTyme">
+        <span class="gseal" aria-hidden="true"><i class="ico i-hearts"></i></span>
+        <figcaption><span class="bk">GoTyme</span><span class="via">InstaPay QR</span></figcaption>
+        <div class="qimg"><img src="img/gifts/gotyme.jpg" width="840" height="840" loading="lazy" alt="GoTyme InstaPay QR code for monetary gifts"></div>
+        <a class="btn ghost save" href="img/gifts/gotyme.jpg" download="Mark-GG-GoTyme-QR.jpg">Save QR</a>
+      </figure>
+      <figure class="gcard" role="group" aria-roledescription="slide" aria-label="3 of 5: MariBank">
+        <span class="gseal" aria-hidden="true"><i class="ico i-hearts"></i></span>
+        <figcaption><span class="bk">MariBank</span><span class="via">InstaPay QR</span></figcaption>
+        <div class="qimg"><img src="img/gifts/maribank.jpg" width="840" height="840" loading="lazy" alt="MariBank InstaPay QR code for monetary gifts"></div>
+        <a class="btn ghost save" href="img/gifts/maribank.jpg" download="Mark-GG-MariBank-QR.jpg">Save QR</a>
+      </figure>
+      <figure class="gcard" role="group" aria-roledescription="slide" aria-label="4 of 5: Landbank">
+        <span class="gseal" aria-hidden="true"><i class="ico i-hearts"></i></span>
+        <figcaption><span class="bk">Landbank</span><span class="via">InstaPay QR</span></figcaption>
+        <div class="qimg"><img src="img/gifts/landbank.jpg" width="840" height="840" loading="lazy" alt="Landbank InstaPay QR code for monetary gifts"></div>
+        <a class="btn ghost save" href="img/gifts/landbank.jpg" download="Mark-GG-Landbank-QR.jpg">Save QR</a>
+      </figure>
+      <figure class="gcard" role="group" aria-roledescription="slide" aria-label="5 of 5: Metrobank">
+        <span class="gseal" aria-hidden="true"><i class="ico i-hearts"></i></span>
+        <figcaption><span class="bk">Metrobank</span><span class="via">InstaPay QR</span></figcaption>
+        <div class="qimg"><img src="img/gifts/metrobank.jpg" width="840" height="840" loading="lazy" alt="Metrobank InstaPay QR code for monetary gifts"></div>
+        <a class="btn ghost save" href="img/gifts/metrobank.jpg" download="Mark-GG-Metrobank-QR.jpg">Save QR</a>
+      </figure>
+      </div>
+      <button type="button" class="garr next" aria-label="Next QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="gtip">On your phone? Tap <b>Save QR</b>, then upload it in your bank or e-wallet app. Transfer fees may apply.</p>
   </div>
 </section>
 
@@ -771,6 +838,47 @@ fieldset{grid-template-columns:minmax(0,1fr)}
     }
   }
 
+
+  // Gift QR scroller
+  (() => {
+    const t = document.querySelector('.gtrack');
+    if (!t) return;
+    const cards = [...t.querySelectorAll('.gcard')];
+    const chips = [...document.querySelectorAll('.gchips button')];
+    const prev = document.querySelector('.garr.prev'), next = document.querySelector('.garr.next');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, raf = 0;
+    const set = i => {
+      cur = i;
+      cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.querySelector('.save').tabIndex = k === i ? 0 : -1; });
+      chips.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+    };
+    const go = i => {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      const c = cards[i];
+      t.scrollTo({ left: c.offsetLeft - (t.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+      set(i);
+    };
+    t.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mid = t.scrollLeft + t.clientWidth / 2;
+        let best = 0, d = Infinity;
+        cards.forEach((c, k) => { const e = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (e < d) { d = e; best = k; } });
+        if (best !== cur) set(best);
+      });
+    }, { passive: true });
+    chips.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    cards.forEach((c, k) => c.addEventListener('click', () => { if (k !== cur) go(k); }));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    set(0);
+  })();
 }
 </script>
 </body>
