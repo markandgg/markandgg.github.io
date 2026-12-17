@@ -191,7 +191,8 @@ nav .mono{font-family:"Pinyon Script",cursive;font-size:28px;color:var(--goldtx)
 .ins .t{font-size:clamp(26px,3.4vw,32px);color:var(--goldtx);margin:6px 0 10px;white-space:nowrap}
 .ins p{margin:0 0 4px}
 .ins .tba{font-style:italic;color:var(--slate)}
-.ins .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.ins{display:flex;flex-direction:column}
+.ins .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:auto;padding-top:20px}
 
 .ent{background:var(--powder)}
 .ent .med{width:70px;margin:0 auto 6px}
@@ -438,7 +439,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       <p class="when">at half past two in the afternoon</p>
       <img class="orn rule" src="img/divider.webp" alt="" width="600" height="160">
       <p class="where">Iglesia Ni Cristo<br>Lokal ng Pasay, Distrito ng Makati</p>
-      <p class="rec">Reception to follow, venue to be announced</p>
+      <p class="rec">Reception at 6:00 in the evening<br>The Venue by Vikings, SM Mall of Asia Seaside</p>
     </article>
   </div>
   <p class="hint" id="hint"><span id="hintText">Tap the seal to open your invitation</span></p>
@@ -477,7 +478,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 <section class="glance band" aria-label="At a glance">
   <ul>
     <li class="rv"><a href="#details"><span class="badge"><i class="ico i-ring"></i></span><strong>Ceremony</strong><span>2:30 PM, INC Lokal ng Pasay</span></a></li>
-    <li class="rv"><a href="#details"><span class="badge"><i class="ico i-cake"></i></span><strong>Reception</strong><span>Venue to be announced</span></a></li>
+    <li class="rv"><a href="#details"><span class="badge"><i class="ico i-cake"></i></span><strong>Reception</strong><span>6:00 PM, The Venue by Vikings</span></a></li>
     <li class="rv"><a href="#motif"><span class="badge"><i class="ico i-dress"></i></span><strong>Motif</strong><span>Blue and gold champagne</span></a></li>
     <li class="rv"><a href="#rsvp"><span class="badge"><i class="ico i-envelope"></i></span><strong>RSVP</strong><span>Send us your reply</span></a></li>
   </ul>
@@ -505,9 +506,11 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       <img class="gc tl" src="img/corner.webp" alt="" width="260" height="260"><img class="gc tr" src="img/corner.webp" alt="" width="260" height="260"><img class="gc bl" src="img/corner.webp" alt="" width="260" height="260"><img class="gc br" src="img/corner.webp" alt="" width="260" height="260">
       <span class="badge"><i class="ico i-cake"></i></span>
       <h3>Reception</h3>
-      <p class="t">To follow</p>
-      <p>Right after the ceremony</p>
-      <p class="tba">Venue to be announced.<br>Please check back here for the details.</p>
+      <p class="t">6:00 PM</p>
+      <p>Friday, 22 January 2027</p>
+      <p>The Venue by Vikings<br>SM Mall of Asia Seaside</p>
+      <p class="tba">Guest registration begins at 5:45 PM, followed by a buffet dinner at 6:00 PM.</p>
+      <div class="acts"><a class="btn" href="https://maps.app.goo.gl/hVsfAReJ3DaW2dSu7" target="_blank" rel="noopener">View on Google Maps</a></div>
     </article>
   </div>
 </section>
@@ -579,10 +582,11 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     <details class="rv"><summary>What time should I arrive?</summary><p>Please arrive at least 30 minutes before the ceremony, as we will begin on time.</p></details>
     <details class="rv"><summary>What should I wear?</summary><p>Please wear modest, formal attire appropriate for the occasion. Strictly no jeans, sleeveless tops, backless outfits, T-shirts or slippers. Our motif is powder, dusty or baby blue with gold champagne.</p></details>
     <details class="rv"><summary>Can I bring a plus-one or my kids?</summary><p>We have reserved a specific number of seats for each guest. Kindly refer to your invitation, and let us know through the <a href="#rsvp">RSVP form</a>.</p></details>
-    <details class="rv"><summary>Can I take photos during the ceremony?</summary><p>We kindly request an unplugged ceremony. Phones are strictly prohibited inside the church and must be left with our designated SCAN members at the lobby. Our photographers will capture every moment, and you are welcome to take photos during the reception!</p></details>
+    <details class="rv"><summary>Can I take photos during the ceremony?</summary><p>We kindly request an unplugged ceremony. Phones are strictly prohibited inside the church and must be left with our designated SCAN members at the lobby. Our photographers will capture every moment, and you are welcome to take photos during the reception only!</p></details>
+    <details class="rv"><summary>Where and what time is the reception?</summary><p>The reception will be held at The Venue by Vikings at SM Mall of Asia (MOA) Seaside. Guest registration begins at 5:45 PM, followed by a buffet dinner at 6:00 PM. As the ceremony is expected to last about 30 to 45 minutes, there may be a waiting period before the reception. We kindly ask for your patience and understanding. We look forward to celebrating this special occasion with you!</p></details>
     <details class="rv"><summary>What gift should I give?</summary><p>Your presence is the best gift you can give us! If you would like to give something, please see the <a href="#gifts">Monetary Gift</a> section.</p></details>
     <details class="rv"><summary>When is the RSVP deadline?</summary><p>Please respond on or before 4 January 2027 so we can prepare your seat.</p></details>
-    <details class="rv"><summary>Is there parking available?</summary><p>Yes! Parking is available at both the ceremony venue and the reception venue.</p></details>
+    <details class="rv"><summary>Is there parking available?</summary><p>Yes! Parking is available at both the ceremony and reception venues. Please note that parking at the reception venue is public and available on a first-come, first-served basis. Additional parking is available within the Mall of Asia (MOA) complex.</p></details>
   </div>
 </section>
 
@@ -682,7 +686,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     <div><strong id="cd-s">00</strong><span>Seconds</span></div>
   </div>
   <div class="actions">
-    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mark%20%26%20GG%27s%20Wedding&amp;dates=20270122T063000Z/20270122T093000Z&amp;location=Iglesia%20Ni%20Cristo%20-%20Lokal%20ng%20Pasay%2C%20Distrito%20ng%20Makati&amp;details=Wedding%20ceremony%20of%20Mark%20Jeffrey%20R.%20Dela%20Cruz%20and%20God%27s%20Gift%20E.%20Balicog" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mark%20%26%20GG%27s%20Wedding&amp;dates=20270122T063000Z/20270122T130000Z&amp;location=Iglesia%20Ni%20Cristo%20-%20Lokal%20ng%20Pasay%2C%20Distrito%20ng%20Makati&amp;details=Wedding%20ceremony%20of%20Mark%20Jeffrey%20R.%20Dela%20Cruz%20and%20God%27s%20Gift%20E.%20Balicog%20at%202%3A30%20PM.%20Reception%20at%206%3A00%20PM%20(registration%205%3A45%20PM)%2C%20The%20Venue%20by%20Vikings%2C%20SM%20Mall%20of%20Asia%20Seaside%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FhVsfAReJ3DaW2dSu7" target="_blank" rel="noopener">Add to Google Calendar</a>
   </div>
   <button class="lh" id="lh" type="button" aria-label="With love, Mark and GG. Tap for petals.">
     <span class="t">
